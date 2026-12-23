@@ -1,0 +1,96 @@
+<div class="rental-wrap">
+  <p><a href="{{ path('rental_manager.dashboard') }}">Units</a> / {{ unit.name }}</p>
+  <h1>{{ unit.code }} · {{ unit.name }}{% if unit.archived %} <span class="rental-muted">archived</span>{% endif %}</h1>
+  <p class="rental-muted">{{ unit.type }}{% if unit.address %} · {{ unit.address }}{% endif %}{% if unit.city %} · {{ unit.city }}{% endif %}</p>
+  <p>Owner: {% if unit.owner_url %}<a href="{{ unit.owner_url }}">{{ unit.owner }}</a>{% else %}—{% endif %}{% if unit.proxy %} · Proxy: {{ unit.proxy }}{% endif %}</p>
+  <div class="rental-actions">
+    <a class="button" href="{{ path('rental_manager.unit_edit', { rental_unit: unit.id }) }}">Edit unit</a>
+    <a class="button" href="{{ path('rental_manager.generate', {}, {'query': {'unit': unit.id, 'type': contract ? 'ANEKS' : 'UMOWA'}}) }}">{{ contract ? 'Generate amendment' : 'Generate lease' }}</a>
+    {% if unit.archived %}
+      <form method="post" action="{{ restore_url }}"><button class="button">Restore</button></form>
+    {% else %}
+      <form method="post" action="{{ archive_url }}"><button class="button"{% if archive_block %} disabled title="{{ archive_block }}"{% endif %}>Archive</button></form>
+    {% endif %}
+  </div>
+  <div class="rental-grid">
+    <div>
+      <div class="rental-card">
+        <h2>Current contract</h2>
+        {% if contract %}
+          <p>Tenant: {{ contract.tenant ?: '—' }}</p>
+          <p>Period: {{ contract.start ?: '—' }} – {{ contract.end ?: '—' }}</p>
+          <p>Rent / media: {{ contract.rent ?: '—' }} PLN + {{ contract.media ?: '—' }} PLN</p>
+          <p>Due day: {{ contract.due_day }}</p>
+          <p>Deposit: {{ contract.deposit ?: '—' }} PLN</p>
+          <div class="rental-actions">
+            <a class="button" href="{{ path('rental_manager.contract_edit', { rental_unit: unit.id, rental_contract: contract.id }) }}">Edit contract</a>
+            <form method="post" action="{{ end_url }}"><button class="button">End contract</button></form>
+          </div>
+          <h3>Contract notes</h3>
+          {{ contract_note_form }}
+          {% for note in contract_notes %}
+            <div><div class="rental-muted">{{ note.created }} · {{ note.author }}</div>{{ note.body }}</div>
+          {% else %}
+            <p class="rental-muted">No contract notes.</p>
+          {% endfor %}
+        {% else %}
+          <p class="rental-muted">This unit is vacant.</p>
+          <a class="button" href="{{ path('rental_manager.contract_add', { rental_unit: unit.id }) }}">New contract</a>
+        {% endif %}
+      </div>
+      {% if contract %}
+      <div class="rental-card">
+        <h2>Payments {{ year }}</h2>
+        <div class="rental-months">
+          {% for month in months %}
+            <form method="post" action="{{ month.url }}"><button class="button{% if month.paid %} rental-paid{% endif %}">{{ month.label }}</button></form>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <div class="rental-card">
+        <h2>Documents</h2>
+        <p><a href="{{ path('rental_manager.unit_document_add', { rental_unit: unit.id }) }}">Add document</a></p>
+        <ul>
+          {% for document in documents %}
+            <li><a href="{{ document.url }}">{{ document.title }}</a> · {{ document.type }}{% if document.has_file %} · <a href="{{ document.download }}">File</a>{% endif %}</li>
+          {% else %}
+            <li class="rental-muted">No documents.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="rental-card">
+        <h2>Contract history</h2>
+        <ul>
+          {% for item in history %}
+            <li>{{ item.status }} · {{ item.tenant }}<div class="rental-muted">{{ item.start ?: '?' }} – {{ item.end ?: '?' }}</div></li>
+          {% else %}
+            <li class="rental-muted">No contracts.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="rental-card">
+        <h2>Templates</h2>
+        <p><a href="{{ path('rental_manager.unit_template_add', { rental_unit: unit.id }) }}">Upload</a></p>
+        <ul>
+          {% for template in templates %}
+            <li>{{ template.type }} · {{ template.name }}{% if template.global %} · global{% endif %} · <a href="{{ template.download }}">DOCX</a></li>
+          {% else %}
+            <li class="rental-muted">No templates. The global template will be used.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="rental-card">
+        <h2>Notes</h2>
+        {{ note_form }}
+        {% for note in notes %}
+          <div><div class="rental-muted">{{ note.created }} · {{ note.author }}</div>{{ note.body }}</div>
+        {% else %}
+          <p class="rental-muted">No notes.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>

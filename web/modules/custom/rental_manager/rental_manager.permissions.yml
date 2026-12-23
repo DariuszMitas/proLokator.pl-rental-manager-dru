@@ -1,0 +1,4 @@
+access rental manager:
+  title: 'Access the rental manager'
+  description: 'Use the administrator rental UI.'
+  restrict access: true

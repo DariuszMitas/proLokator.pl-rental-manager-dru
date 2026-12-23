@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for rental_manager.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function rental_manager_install(): void {
+  $role = \Drupal\user\Entity\Role::load('administrator');
+  if ($role) {
+    $role->grantPermission('access rental manager');
+    $role->save();
+  }
+  \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/rental')->save();
+}

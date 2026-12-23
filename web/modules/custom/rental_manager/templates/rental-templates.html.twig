@@ -1,0 +1,32 @@
+<div class="rental-wrap">
+  <p><a class="button" href="{{ path('rental_manager.template_add') }}">Upload template</a></p>
+  <table class="rental-table">
+    <thead><tr><th>Name</th><th>Type</th><th>Scope</th><th></th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>{{ row.name }}</td>
+        <td>{{ row.type }}</td>
+        <td>{{ row.scope }}</td>
+        <td>
+          <a href="{{ row.download }}">Download</a>
+          <form method="post" action="{{ row.delete }}" style="display:inline"><button class="button">Delete</button></form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="rental-muted">No templates.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="rental-card">
+    <h2>Placeholders</h2>
+    {% for group in catalog %}
+      <h3>{{ group.title }}</h3>
+      <ul>
+        {% for item in group.items %}
+          <li><code>{{ item.key }}</code> — {{ item.label }}</li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </div>
+</div>

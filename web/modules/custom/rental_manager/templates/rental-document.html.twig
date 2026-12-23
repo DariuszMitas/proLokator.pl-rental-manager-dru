@@ -1,0 +1,19 @@
+<div class="rental-wrap">
+  <h1>{{ document.title }}</h1>
+  <p>{{ document.type }} · {{ document.unit }}</p>
+  <div class="rental-actions">
+    {% if document.has_file %}
+      <a class="button" href="{{ document.download }}">Download file</a>
+    {% endif %}
+    <form method="post" action="{{ document.delete }}"><button class="button">Delete document</button></form>
+  </div>
+  <div class="rental-card">
+    <h2>Notes</h2>
+    {{ note_form }}
+    {% for note in notes %}
+      <div><div class="rental-muted">{{ note.created }} · {{ note.author }}</div>{{ note.body }}</div>
+    {% else %}
+      <p class="rental-muted">No notes.</p>
+    {% endfor %}
+  </div>
+</div>

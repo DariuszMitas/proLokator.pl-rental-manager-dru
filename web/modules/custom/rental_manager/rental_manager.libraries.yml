@@ -1,0 +1,4 @@
+ui:
+  css:
+    theme:
+      css/rental.css: {}

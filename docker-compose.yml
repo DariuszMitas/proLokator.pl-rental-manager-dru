@@ -1,0 +1,50 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: rental-manager-drupal-php
+    ports:
+      - "${APP_PORT:-8088}:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DRUPAL_DB_HOST: database
+      DRUPAL_DB_NAME: rental
+      DRUPAL_DB_USER: app
+      DRUPAL_DB_PASSWORD: app
+      DEMO_API_TOKEN: ${DEMO_API_TOKEN:-demo-api-token}
+      APP_FROZEN_NOW: ${APP_FROZEN_NOW:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - rental-demo
+
+  database:
+    image: mariadb:10.11
+    container_name: rental-manager-drupal-db
+    environment:
+      MARIADB_DATABASE: rental
+      MARIADB_USER: app
+      MARIADB_PASSWORD: app
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-root-demo-only}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    volumes:
+      - rental_demo_db:/var/lib/mysql
+    networks:
+      - rental-demo
+
+networks:
+  rental-demo:
+    name: rental-manager-drupal
+
+volumes:
+  rental_demo_db:

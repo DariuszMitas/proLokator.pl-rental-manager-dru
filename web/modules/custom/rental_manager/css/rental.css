@@ -1,0 +1,15 @@
+.rental-wrap { max-width: 1100px; margin: 0 auto; }
+.rental-kpis { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+.rental-kpi { border: 1px solid #ccd3da; border-radius: 8px; padding: .75rem 1rem; min-width: 140px; background: #fff; }
+.rental-kpi strong { display: block; font-size: 1.4rem; }
+.rental-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; }
+.rental-card { border: 1px solid #ccd3da; border-radius: 8px; padding: 1rem; background: #fff; margin-bottom: 1rem; }
+.rental-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+.rental-months { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rental-months form { margin: 0; }
+.rental-paid { background: #1f7a3a; color: #fff; }
+.rental-nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.rental-muted { color: #5c6770; }
+.rental-table { width: 100%; border-collapse: collapse; }
+.rental-table th, .rental-table td { border-bottom: 1px solid #e1e6ea; text-align: left; padding: .45rem .3rem; }
+@media (max-width: 800px) { .rental-grid { grid-template-columns: 1fr; } }

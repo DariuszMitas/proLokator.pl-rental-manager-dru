@@ -1,0 +1,6 @@
+services:
+  rental_manager.commands:
+    class: Drupal\rental_manager\Commands\RentalCommands
+    arguments: ['@rental_manager.demo_data']
+    tags:
+      - { name: drush.command }

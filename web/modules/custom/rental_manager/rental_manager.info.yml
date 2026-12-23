@@ -1,0 +1,8 @@
+name: Rental Manager
+type: module
+description: 'Admin UI for people, units, contracts, payment months, and local DOCX generation.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:file
+  - drupal:user

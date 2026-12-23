@@ -1,0 +1,484 @@
+rental_manager.dashboard:
+  path: '/rental'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DashboardController::list'
+    _title: 'Units'
+  requirements:
+    _permission: 'access rental manager'
+  options:
+    no_cache: TRUE
+
+rental_manager.people:
+  path: '/rental/people'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\PersonController::list'
+    _title: 'People'
+  requirements:
+    _permission: 'access rental manager'
+  options:
+    no_cache: TRUE
+
+rental_manager.person_add:
+  path: '/rental/people/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\PersonForm'
+    _title: 'New person'
+  requirements:
+    _permission: 'access rental manager'
+
+rental_manager.person:
+  path: '/rental/people/{rental_person}'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\PersonController::page'
+    _title_callback: '\Drupal\rental_manager\Controller\PersonController::title'
+  requirements:
+    _permission: 'access rental manager'
+    rental_person: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_person:
+        type: entity:rental_person
+
+rental_manager.person_edit:
+  path: '/rental/people/{rental_person}/edit'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\PersonForm'
+    _title: 'Edit person'
+  requirements:
+    _permission: 'access rental manager'
+    rental_person: \d+
+  options:
+    parameters:
+      rental_person:
+        type: entity:rental_person
+
+rental_manager.person_archive:
+  path: '/rental/people/{rental_person}/archive'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\PersonController::archive'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_person: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_person:
+        type: entity:rental_person
+
+rental_manager.person_restore:
+  path: '/rental/people/{rental_person}/restore'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\PersonController::restore'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_person: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_person:
+        type: entity:rental_person
+
+rental_manager.unit_add:
+  path: '/rental/units/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\UnitForm'
+    _title: 'New unit'
+  requirements:
+    _permission: 'access rental manager'
+
+rental_manager.unit:
+  path: '/rental/units/{rental_unit}'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UnitController::card'
+    _title_callback: '\Drupal\rental_manager\Controller\UnitController::title'
+  requirements:
+    _permission: 'access rental manager'
+    rental_unit: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.unit_edit:
+  path: '/rental/units/{rental_unit}/edit'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\UnitForm'
+    _title: 'Edit unit'
+  requirements:
+    _permission: 'access rental manager'
+    rental_unit: \d+
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.unit_archive:
+  path: '/rental/units/{rental_unit}/archive'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UnitController::archive'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_unit: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.unit_restore:
+  path: '/rental/units/{rental_unit}/restore'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UnitController::restore'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_unit: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.contract_add:
+  path: '/rental/units/{rental_unit}/contract/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\ContractForm'
+    _title: 'New contract'
+  requirements:
+    _permission: 'access rental manager'
+    rental_unit: \d+
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.contract_edit:
+  path: '/rental/units/{rental_unit}/contract/{rental_contract}/edit'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\ContractForm'
+    _title: 'Edit contract'
+  requirements:
+    _permission: 'access rental manager'
+    rental_unit: \d+
+    rental_contract: \d+
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+      rental_contract:
+        type: entity:rental_contract
+
+rental_manager.payment_toggle:
+  path: '/rental/units/{rental_unit}/payments/{year}/{month}'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UnitController::togglePayment'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_unit: \d+
+    year: \d{4}
+    month: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.contract_end:
+  path: '/rental/units/{rental_unit}/contract/{rental_contract}/end'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UnitController::endContract'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_unit: \d+
+    rental_contract: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.unit_document_add:
+  path: '/rental/units/{rental_unit}/documents/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\DocumentForm'
+    _title: 'Add document'
+  requirements:
+    _permission: 'access rental manager'
+    rental_unit: \d+
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.unit_template_add:
+  path: '/rental/units/{rental_unit}/templates/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\TemplateForm'
+    _title: 'Upload unit template'
+  requirements:
+    _permission: 'access rental manager'
+    rental_unit: \d+
+  options:
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.generate:
+  path: '/rental/generate'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\GenerateDocumentForm'
+    _title: 'Generate document'
+  requirements:
+    _permission: 'access rental manager'
+
+rental_manager.documents:
+  path: '/rental/documents'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::list'
+    _title: 'Documents'
+  requirements:
+    _permission: 'access rental manager'
+  options:
+    no_cache: TRUE
+
+rental_manager.document:
+  path: '/rental/documents/{rental_document}'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::page'
+    _title: 'Document'
+  requirements:
+    _permission: 'access rental manager'
+    rental_document: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_document:
+        type: entity:rental_document
+
+rental_manager.document_download:
+  path: '/rental/documents/{rental_document}/download'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::download'
+  requirements:
+    _permission: 'access rental manager'
+    rental_document: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_document:
+        type: entity:rental_document
+
+rental_manager.document_delete:
+  path: '/rental/documents/{rental_document}/delete'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::delete'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_document: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_document:
+        type: entity:rental_document
+
+rental_manager.templates:
+  path: '/rental/templates'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::templates'
+    _title: 'Templates'
+  requirements:
+    _permission: 'access rental manager'
+  options:
+    no_cache: TRUE
+
+rental_manager.template_add:
+  path: '/rental/templates/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\TemplateForm'
+    _title: 'Upload template'
+  requirements:
+    _permission: 'access rental manager'
+
+rental_manager.template_download:
+  path: '/rental/templates/{rental_document_template}/download'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::downloadTemplate'
+  requirements:
+    _permission: 'access rental manager'
+    rental_document_template: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_document_template:
+        type: entity:rental_document_template
+
+rental_manager.template_delete:
+  path: '/rental/templates/{rental_document_template}/delete'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\DocumentController::deleteTemplate'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    rental_document_template: \d+
+  methods: [POST]
+  options:
+    parameters:
+      rental_document_template:
+        type: entity:rental_document_template
+
+rental_manager.users:
+  path: '/rental/users'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UserAdminController::list'
+    _title: 'Administrators'
+  requirements:
+    _permission: 'access rental manager'
+  options:
+    no_cache: TRUE
+
+rental_manager.user_add:
+  path: '/rental/users/new'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\UserAccountForm'
+    _title: 'New administrator'
+  requirements:
+    _permission: 'access rental manager'
+
+rental_manager.user_edit:
+  path: '/rental/users/{user}/edit'
+  defaults:
+    _form: '\Drupal\rental_manager\Form\UserAccountForm'
+    _title: 'Edit administrator'
+  requirements:
+    _permission: 'access rental manager'
+    user: \d+
+  options:
+    parameters:
+      user:
+        type: entity:user
+
+rental_manager.user_disable:
+  path: '/rental/users/{user}/disable'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UserAdminController::disable'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    user: \d+
+  methods: [POST]
+  options:
+    parameters:
+      user:
+        type: entity:user
+
+rental_manager.user_enable:
+  path: '/rental/users/{user}/enable'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\UserAdminController::enable'
+  requirements:
+    _permission: 'access rental manager'
+    _csrf_token: 'TRUE'
+    user: \d+
+  methods: [POST]
+  options:
+    parameters:
+      user:
+        type: entity:user
+
+rental_manager.api_units:
+  path: '/api/v1/units'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::units'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+  options:
+    no_cache: TRUE
+
+rental_manager.api_unit:
+  path: '/api/v1/units/{rental_unit}'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::unit'
+  requirements:
+    _access: 'TRUE'
+    rental_unit: \d+
+  methods: [GET]
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.api_payment:
+  path: '/api/v1/contracts/{rental_contract}/payment-months'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::markPayment'
+  requirements:
+    _access: 'TRUE'
+    rental_contract: \d+
+  methods: [POST]
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_contract:
+        type: entity:rental_contract
+
+rental_manager.api_document:
+  path: '/api/v1/units/{rental_unit}/documents'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::createDocument'
+  requirements:
+    _access: 'TRUE'
+    rental_unit: \d+
+  methods: [POST]
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_unit:
+        type: entity:rental_unit
+
+rental_manager.api_intent_create:
+  path: '/api/v1/intents'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::createIntent'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+  options:
+    no_cache: TRUE
+
+rental_manager.api_intent:
+  path: '/api/v1/intents/{rental_intent}'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::getIntent'
+  requirements:
+    _access: 'TRUE'
+    rental_intent: \d+
+  methods: [GET]
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_intent:
+        type: entity:rental_intent
+
+rental_manager.api_intent_confirm:
+  path: '/api/v1/intents/{rental_intent}/confirm'
+  defaults:
+    _controller: '\Drupal\rental_manager\Controller\ApiController::confirmIntent'
+  requirements:
+    _access: 'TRUE'
+    rental_intent: \d+
+  methods: [POST]
+  options:
+    no_cache: TRUE
+    parameters:
+      rental_intent:
+        type: entity:rental_intent

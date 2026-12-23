@@ -1,0 +1,30 @@
+rental_manager.dashboard:
+  title: Units
+  route_name: rental_manager.dashboard
+  menu_name: main
+  weight: -10
+rental_manager.people:
+  title: People
+  route_name: rental_manager.people
+  menu_name: main
+  weight: -9
+rental_manager.documents:
+  title: Documents
+  route_name: rental_manager.documents
+  menu_name: main
+  weight: -8
+rental_manager.templates:
+  title: Templates
+  route_name: rental_manager.templates
+  menu_name: main
+  weight: -7
+rental_manager.generate:
+  title: Generate
+  route_name: rental_manager.generate
+  menu_name: main
+  weight: -6
+rental_manager.users:
+  title: Administrators
+  route_name: rental_manager.users
+  menu_name: main
+  weight: -5

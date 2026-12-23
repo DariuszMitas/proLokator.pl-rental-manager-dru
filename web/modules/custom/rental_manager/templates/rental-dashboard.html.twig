@@ -1,0 +1,30 @@
+<div class="rental-wrap">
+  <div class="rental-nav">
+    <a href="{{ path('rental_manager.dashboard') }}">Active units</a>
+    <a href="{{ path('rental_manager.dashboard', {}, {'query': {'archived': 1}}) }}">Archived units</a>
+    <a href="{{ path('rental_manager.unit_add') }}">New unit</a>
+  </div>
+  <div class="rental-kpis">
+    <div class="rental-kpi"><span>Vacant</span><strong>{{ free }}</strong></div>
+    <div class="rental-kpi"><span>Ending in 30 days</span><strong>{{ ending }}</strong></div>
+    <div class="rental-kpi"><span>Unpaid this month</span><strong>{{ unpaid }}</strong></div>
+  </div>
+  <table class="rental-table">
+    <thead>
+      <tr><th>Unit</th><th>City</th><th>Owner</th><th>Tenant</th><th>Payment</th></tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td><a href="{{ row.url }}">{{ row.code }} · {{ row.name }}</a></td>
+        <td>{{ row.city }}</td>
+        <td>{{ row.owner }}</td>
+        <td>{{ row.tenant }}</td>
+        <td>{{ row.paid }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="rental-muted">No units.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

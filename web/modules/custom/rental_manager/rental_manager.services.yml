@@ -1,0 +1,42 @@
+services:
+  rental_manager.clock:
+    class: Drupal\rental_manager\Service\DemoClock
+  rental_manager.storage:
+    class: Drupal\rental_manager\Service\RentalStorage
+    arguments: ['@entity_type.manager']
+  rental_manager.contracts:
+    class: Drupal\rental_manager\Service\ContractService
+    arguments: ['@entity_type.manager', '@rental_manager.storage', '@rental_manager.clock']
+  rental_manager.payments:
+    class: Drupal\rental_manager\Service\PaymentMonthService
+    arguments: ['@entity_type.manager', '@rental_manager.storage', '@rental_manager.clock']
+  rental_manager.archive:
+    class: Drupal\rental_manager\Service\ArchiveService
+    arguments: ['@entity_type.manager', '@rental_manager.storage']
+  rental_manager.notes:
+    class: Drupal\rental_manager\Service\NoteService
+    arguments: ['@entity_type.manager', '@current_user']
+  rental_manager.portfolio:
+    class: Drupal\rental_manager\Service\PortfolioService
+    arguments: ['@rental_manager.storage', '@rental_manager.payments', '@rental_manager.clock']
+  rental_manager.context:
+    class: Drupal\rental_manager\Service\ContextBuilder
+    arguments: ['@rental_manager.clock']
+  rental_manager.generator:
+    class: Drupal\rental_manager\Service\DocumentGenerator
+    arguments: ['@entity_type.manager', '@rental_manager.storage', '@rental_manager.context', '@rental_manager.clock', '@file_system']
+  rental_manager.demo_data:
+    class: Drupal\rental_manager\Service\DemoData
+    arguments: ['@entity_type.manager', '@rental_manager.generator']
+  rental_manager.intents:
+    class: Drupal\rental_manager\Service\IntentService
+    arguments: ['@entity_type.manager', '@rental_manager.storage', '@rental_manager.contracts', '@rental_manager.payments', '@rental_manager.generator', '@rental_manager.clock']
+  rental_manager.gate:
+    class: Drupal\rental_manager\EventSubscriber\AccessGateSubscriber
+    arguments: ['@current_user']
+    tags:
+      - { name: event_subscriber }
+  rental_manager.api_auth:
+    class: Drupal\rental_manager\EventSubscriber\ApiAuthSubscriber
+    tags:
+      - { name: event_subscriber }

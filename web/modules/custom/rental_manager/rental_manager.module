@@ -1,0 +1,102 @@
+<?php
+
+/**
+ * @file
+ * Rental manager hooks.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function rental_manager_theme(): array {
+  return [
+    'rental_dashboard' => [
+      'variables' => ['free' => 0, 'ending' => 0, 'unpaid' => 0, 'rows' => [], 'archived' => FALSE],
+    ],
+    'rental_unit_card' => [
+      'variables' => [
+        'unit' => [],
+        'contract' => NULL,
+        'months' => [],
+        'year' => 0,
+        'history' => [],
+        'documents' => [],
+        'templates' => [],
+        'notes' => [],
+        'note_form' => [],
+        'contract_notes' => [],
+        'contract_note_form' => [],
+        'archive_block' => NULL,
+        'archive_url' => '',
+        'restore_url' => '',
+        'end_url' => '',
+      ],
+    ],
+    'rental_people' => [
+      'variables' => ['rows' => [], 'archived' => FALSE],
+    ],
+    'rental_person' => [
+      'variables' => ['person' => [], 'units' => [], 'notes' => [], 'note_form' => [], 'archive_block' => NULL, 'archive_url' => '', 'restore_url' => ''],
+    ],
+    'rental_documents' => [
+      'variables' => ['rows' => []],
+    ],
+    'rental_document' => [
+      'variables' => ['document' => [], 'notes' => [], 'note_form' => []],
+    ],
+    'rental_templates' => [
+      'variables' => ['rows' => [], 'catalog' => []],
+    ],
+    'rental_users' => [
+      'variables' => ['rows' => []],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function rental_manager_form_user_login_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  $form['name']['#title'] = t('Email');
+  $form['#attached']['library'][] = 'rental_manager/ui';
+  $form['#validate'][] = 'rental_manager_login_validate';
+  $form['#submit'][] = 'rental_manager_login_submit';
+}
+
+/**
+ * Rejects a login that is not an enabled administrator.
+ */
+function rental_manager_login_validate(array &$form, FormStateInterface $form_state): void {
+  $name = (string) $form_state->getValue('name');
+  if ($name === '') {
+    return;
+  }
+  $users = \Drupal::entityTypeManager()->getStorage('user')->loadByProperties(['name' => $name]);
+  $account = $users ? reset($users) : NULL;
+  if (!$account instanceof \Drupal\user\UserInterface) {
+    $users = \Drupal::entityTypeManager()->getStorage('user')->loadByProperties(['mail' => $name]);
+    $account = $users ? reset($users) : NULL;
+  }
+  if ($account instanceof \Drupal\user\UserInterface && (!$account->isActive() || !$account->hasRole('administrator'))) {
+    $form_state->setErrorByName('name', t('Only an enabled administrator can sign in.'));
+  }
+}
+
+/**
+ * Redirects a successful administrator login to the unit list.
+ */
+function rental_manager_login_submit(array &$form, FormStateInterface $form_state): void {
+  if (\Drupal::currentUser()->hasPermission('access rental manager')) {
+    $form_state->setRedirect('rental_manager.dashboard');
+  }
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function rental_manager_page_attachments(array &$attachments): void {
+  $attachments['#attached']['library'][] = 'rental_manager/ui';
+}

@@ -1,0 +1,12 @@
+<div class="rental-wrap">
+  <table class="rental-table">
+    <thead><tr><th>Title</th><th>Unit</th><th>Type</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr><td><a href="{{ row.url }}">{{ row.title }}</a></td><td>{{ row.unit }}</td><td>{{ row.type }}</td></tr>
+    {% else %}
+      <tr><td colspan="3" class="rental-muted">No documents.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

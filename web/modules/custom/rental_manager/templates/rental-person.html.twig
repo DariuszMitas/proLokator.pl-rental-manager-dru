@@ -1,0 +1,33 @@
+<div class="rental-wrap">
+  <p><a href="{{ path('rental_manager.people') }}">People</a> / {{ person.name }}</p>
+  <h1>{{ person.name }}{% if person.archived %} <span class="rental-muted">archived</span>{% endif %}</h1>
+  <p>{{ person.email }}{% if person.phone %} · {{ person.phone }}{% endif %}</p>
+  <p>{{ person.address }}</p>
+  <div class="rental-actions">
+    <a class="button" href="{{ path('rental_manager.person_edit', { rental_person: person.id }) }}">Edit person</a>
+    {% if person.archived %}
+      <form method="post" action="{{ restore_url }}"><button class="button">Restore</button></form>
+    {% else %}
+      <form method="post" action="{{ archive_url }}"><button class="button"{% if archive_block %} disabled title="{{ archive_block }}"{% endif %}>Archive</button></form>
+    {% endif %}
+  </div>
+  <div class="rental-card">
+    <h2>Linked units</h2>
+    <ul>
+      {% for unit in units %}
+        <li><a href="{{ unit.url }}">{{ unit.name }}</a></li>
+      {% else %}
+        <li class="rental-muted">No linked units.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="rental-card">
+    <h2>Notes</h2>
+    {{ note_form }}
+    {% for note in notes %}
+      <div><div class="rental-muted">{{ note.created }} · {{ note.author }}</div>{{ note.body }}</div>
+    {% else %}
+      <p class="rental-muted">No notes.</p>
+    {% endfor %}
+  </div>
+</div>

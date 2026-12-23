@@ -1,0 +1,17 @@
+<div class="rental-wrap">
+  <div class="rental-nav">
+    <a href="{{ path('rental_manager.people') }}">Active people</a>
+    <a href="{{ path('rental_manager.people', {}, {'query': {'archived': 1}}) }}">Archived people</a>
+    <a href="{{ path('rental_manager.person_add') }}">New person</a>
+  </div>
+  <table class="rental-table">
+    <thead><tr><th>Name</th><th>Email</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr><td><a href="{{ row.url }}">{{ row.name }}</a></td><td>{{ row.email }}</td></tr>
+    {% else %}
+      <tr><td colspan="2" class="rental-muted">No people.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
